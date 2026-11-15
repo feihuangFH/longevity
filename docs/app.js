@@ -306,7 +306,8 @@
   function init() {
     var sel = $("irsad");
     for (var d = 1; d <= 10; d++) {
-      var o = document.createElement("option"); o.value = o.textContent = "D" + d; sel.appendChild(o);
+      var o = document.createElement("option"); o.value = "D" + d;
+      o.textContent = d === 1 ? "D1 (most disadvantaged)" : d === 10 ? "D10 (most advantaged)" : "D" + d; sel.appendChild(o);
     }
     sel.value = "D5";
 
@@ -384,7 +385,7 @@
   }
 
   window.addEventListener("hashchange", showTab);
-  fetch("data.json?v=20261016a").then(function (r) {
+  fetch("data.json?v=20261116a").then(function (r) {
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.json();
   }).then(function (d) { data = d; init(); }).catch(function () {

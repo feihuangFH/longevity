@@ -83,10 +83,10 @@
     var pc = el("input"); pc.type = "text"; pc.id = "c_pc_" + p; pc.value = "2000"; pc.setAttribute("inputmode", "numeric"); pc.maxLength = 12;
     var note = el("div", "note"); note.id = "c_pcnote_" + p; note.setAttribute("aria-live", "polite");
     pcWrap.id = "c_pcbox_" + p; pcWrap.appendChild(pcLab); pcWrap.appendChild(pc); pcWrap.appendChild(note);
-    var dec = select("c_dec_" + p, []); for (var d = 1; d <= 10; d++) { var o = el("option", null, "D" + d); o.value = "D" + d; dec.appendChild(o); }
+    var dec = select("c_dec_" + p, []); for (var d = 1; d <= 10; d++) { var o = el("option", null, d === 1 ? "D1 (most disadvantaged)" : d === 10 ? "D10 (most advantaged)" : "D" + d); o.value = "D" + d; dec.appendChild(o); }
     dec.value = "D5";
     var decWrap = field("IRSAD Decile", dec, "irsad"); decWrap.id = "c_decbox_" + p; decWrap.hidden = true;
-    var decNote = el("p", "note", "IRSAD deciles are from SEIFA 2016, based on the 2016 Census. To find the decile for your own local area, use the ");
+    var decNote = el("p", "note", "IRSAD deciles are from SEIFA 2016, based on the 2016 Census. D1 is the most disadvantaged 10% of areas and D10 the most advantaged. To find the decile for your own local area, use the ");
     var mapLink = el("a", null, "ABS 2016 IRSAD map"); mapLink.href = "https://maps.abs.gov.au/SEIFAMaps/seifaIRSADmap.html"; mapLink.target = "_blank"; mapLink.rel = "noopener";
     decNote.appendChild(mapLink);
     decNote.appendChild(document.createTextNode(" and divide the percentile it shows by ten, rounding up (for example, 11 gives decile 2)."));
