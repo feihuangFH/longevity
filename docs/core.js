@@ -108,16 +108,16 @@
     return {
       headline: "On average, the second death comes about " + one(L.ex) + " years from now, when you would be " +
         ageText(ageA + L.ex) + " and your partner " + ageText(ageB + L.ex) + ".",
-      intro: "The figures below show how the time until the last of you dies is spread among couples with these characteristics.",
+      intro: "The figures below show the share of couples with these characteristics who still have at least one partner alive after different numbers of years.",
       stats: [
         { big: one(r.a.ex), unit: " more years", cap: "Your life expectancy at age " + ageA },
         { big: one(r.b.ex), unit: " more years", cap: "Your partner's life expectancy at age " + ageB },
         { big: one(L.ex), unit: " more years", cap: "Until the second death, on average" }
       ],
       cards: [
-        { value: one(L.t20), unit: " years", text: "About 1 in 5 couples like this have both died within " + one(L.t20) + " years.", ages: ages(L.t20) },
-        { value: one(L.t50), unit: " years", text: "About half of couples like this have both died within " + one(L.t50) + " years.", ages: ages(L.t50) },
-        { value: one(L.t80), unit: " years", text: "About 1 in 5 couples like this still have one partner alive after " + one(L.t80) + " years.", ages: ages(L.t80) }
+        { value: one(L.t20), unit: " years", text: "About 4 in 5 couples like this still have at least one partner alive after " + one(L.t20) + " years, and about 1 in 5 have both died by then.", ages: ages(L.t20) },
+        { value: one(L.t50), unit: " years", text: "About half of couples like this still have at least one partner alive after " + one(L.t50) + " years, and about half have both died by then.", ages: ages(L.t50) },
+        { value: one(L.t80), unit: " years", text: "About 1 in 5 couples like this still have at least one partner alive after " + one(L.t80) + " years, and about 4 in 5 have both died by then.", ages: ages(L.t80) }
       ],
       limits: "The two lives are treated as independent given the selected characteristics. The characteristics are held fixed, including after the first death." +
         (basis === "cohort" ? " On the cohort basis, mortality is anchored to the 2016 base year." : ""),
@@ -148,6 +148,16 @@
     return "About " + share + " live beyond age " + one(a);
   }
 
+  // One card states the same point of the survival curve both ways. i = 0, 1, 2 for the points at which
+  // 1 in 5, half and 4 in 5 have died. "live" is the share still alive at that age, "die" the share who have died.
+  var FRAMES = [["4 in 5", "1 in 5"], ["half", "half"], ["1 in 5", "4 in 5"]];
+  function bothFramesLine(i, a) {
+    var L = FRAMES[i][0], D = FRAMES[i][1];
+    if (a >= 100) return "At least " + L + " live to age 100 or older, and " + (i === 2 ? "no more than " : "fewer than ") + D + " die before it";
+    if (round1(a) >= 100) return "About " + L + " live to age 100, and about " + D + " die before it";
+    return "About " + L + " live to at least age " + one(a) + ", and about " + D + " die before it";
+  }
+
   // The figure shown large on a card: the age, or "100+" when the data end at 100.
   function dieValue(a) { return a >= 100 ? "100+" : round1(a) >= 100 ? "100" : one(a); }
   function liveValue(a) { return (a >= 100 || round1(a) >= 100) ? "100+" : one(a); }
@@ -157,14 +167,14 @@
     return {
       stats: { startAge: startAge, years: one(r.ex), endAge: one(startAge + r.ex) },
       cards: [
-        { value: dieValue(r.q20), text: dieLine("1 in 5", r.q20) },
-        { value: dieValue(r.q50), text: dieLine("half", r.q50) },
-        { value: liveValue(r.q80), text: liveLine("1 in 5", r.q80) }
+        { value: dieValue(r.q20), text: bothFramesLine(0, r.q20) },
+        { value: dieValue(r.q50), text: bothFramesLine(1, r.q50) },
+        { value: liveValue(r.q80), text: bothFramesLine(2, r.q80) }
       ],
       headline: "At age " + startAge + ", life expectancy is about " + one(r.ex) +
         " more years, reaching age " + one(startAge + r.ex) + " on average.",
-      intro: "The figures below show how ages at death are spread among people with these characteristics " +
-        "who are alive at age " + startAge + ".",
+      intro: "The figures below show the share of people with these characteristics, alive at age " + startAge +
+        ", who live to different ages.",
       bullets: [dieLine("1 in 5", r.q20), dieLine("half", r.q50), liveLine("1 in 5", r.q80)],
       limits: "The selected characteristics are held fixed for the rest of life." +
         (basis === "cohort" ? " On the cohort basis, mortality is anchored to the 2016 base year." : ""),

@@ -385,7 +385,7 @@
   }
 
   window.addEventListener("hashchange", showTab);
-  fetch("data.json?v=20261116a").then(function (r) {
+  fetch("data.json?v=20261116b").then(function (r) {
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.json();
   }).then(function (d) { data = d; init(); }).catch(function () {
